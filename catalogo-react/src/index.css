@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* No Tailwind reset: the rest of the panel has its own styles. */
+
+/* The component's theme tokens follow the colour chosen in Cine Local. */
+.cine-discs {
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-primary: var(--accent);
+}
+.cine-discs button { min-height: 0; }
+.cine-discs .dcc-idle, .cine-discs .dcc-idle span { text-align: center; }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Cine Local · Televisor</title>
+  <link rel="icon" type="image/png" href="/marca/icono-192.png">
+  <link rel="apple-touch-icon" href="/marca/icono-192.png">
+  <link rel="stylesheet" href="/tv.css">
+</head>
+<body class="theme-logo themed">
+  <main class="screen" id="screen">
+    <video id="video" class="video" controls playsinline webkit-playsinline preload="metadata" aria-label="Video de la laptop"><track id="subtitleTrack" kind="subtitles" label="Español · Automáticos" srclang="es"></video>
+    <div class="captions" id="captions" hidden aria-hidden="true"><span id="captionText"></span></div>
+
+    <header class="topbar chrome">
+      <div class="brand"><img class="logo logo-tinta" src="/marca/logo.png" alt="Cine Local"><img class="logo logo-claro" src="/marca/logo-claro.png" alt="Cine Local"></div>
+      <div class="connection" id="connection" role="status"><span class="connection-dot" aria-hidden="true"></span><span id="connectionText">Conectando con la laptop…</span></div>
+    </header>
+
+    <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-logo"><img class="logo logo-tinta" src="/marca/logo.png" alt=""><img class="logo logo-claro" src="/marca/logo-claro.png" alt=""></div>
+      <h1 id="welcomeTitle">Tu cine, a pantalla completa.</h1>
+      <p class="welcome-description" id="welcomeDescription">Actívalo y elige qué ver con el control o desde la laptop.</p>
+      <button id="activateButton" class="button button-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l11 7-11 7V5z" fill="currentColor"/></svg><span>Activar televisor</span></button>
+      <div class="ready-message" id="readyMessage" hidden><span class="ready-dot" aria-hidden="true"></span>Listo para recibir tu video</div>
+      <p class="welcome-note">El archivo se reproduce directamente desde tu laptop.<br>Sin duplicar la pantalla ni recomprimir el video.</p>
+      <div class="room" id="room" hidden><span>SESIÓN LOCAL</span><strong id="roomCode"></strong></div>
+    </section>
+
+    <section class="presentation" id="presentation" hidden><div class="marca-animada" aria-hidden="true"><img class="pieza pieza-disco" src="/marca/logo-disco.png" alt=""><img class="pieza pieza-letras" src="/marca/logo-letras.png" alt=""><img class="pieza pieza-barra" src="/marca/logo-barra.png" alt=""><img class="pieza pieza-gato" src="/marca/logo-gato.png" alt=""></div><p class="saludo" id="greeting"></p></section>
+
+    <section class="catalog" id="catalog" hidden aria-labelledby="catalogTitle">
+      <div class="catalog-head"><h2 id="catalogTitle">¿Qué vemos hoy?</h2><button id="closeCatalogButton" class="button button-secondary" type="button" hidden>Volver al video</button></div>
+      <p class="catalog-message" id="catalogMessage" role="status">Cargando el catálogo…</p>
+      <div class="catalog-shade" aria-hidden="true"></div>
+      <div class="catalog-info" id="catalogInfo" hidden><h3 id="filmTitle"></h3><p id="filmMeta"></p><p class="catalog-help"><strong>OK</strong> para ver &nbsp; <strong>◀ ▶</strong> para elegir</p></div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <p class="catalog-count" id="catalogCount"></p>
+    </section>
+
+    <section class="shortcut-help" id="shortcutHelp" hidden role="dialog" aria-modal="true" aria-labelledby="shortcutTitle">
+      <div class="shortcut-card">
+        <p class="eyebrow">TU CINE, A UN CLIC</p>
+        <h2 id="shortcutTitle">Guarda este acceso en tu LG.</h2>
+        <ol>
+          <li>Abre el menú del navegador del televisor o pulsa la estrella <strong>☆</strong> junto a la dirección.</li>
+          <li>Elige <strong>Añadir a Inicio</strong> si tu modelo lo muestra. El acceso aparecerá en la pantalla de inicio del LG.</li>
+          <li>Si esa opción no aparece, guarda la página en <strong>Favoritos / Marcadores</strong> para abrirla desde el navegador.</li>
+        </ol>
+        <p class="shortcut-note">La ubicación cambia según la versión de webOS. La laptop debe estar encendida, con Cine Local abierto y conectada a la misma red. La web no puede fijarse por sí sola en el inicio del televisor.</p>
+        <button id="closeShortcutButton" class="button button-primary" type="button">Entendido</button>
+      </div>
+    </section>
+
+    <section class="notice" id="notice" hidden aria-live="polite">
+      <div class="notice-card">
+        <span class="notice-kicker" id="noticeKicker">REPRODUCCIÓN</span>
+        <h2 id="noticeTitle">Pulsa reproducir para continuar.</h2>
+        <p id="noticeDescription">El navegador del televisor necesita una pulsación para activar el sonido.</p>
+        <button id="retryPlayButton" class="button button-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l11 7-11 7V5z" fill="currentColor"/></svg><span>Reproducir video</span></button>
+        <button id="dismissNoticeButton" class="button button-secondary" type="button">Volver al video</button>
+      </div>
+    </section>
+
+    <div class="buffering" id="buffering" hidden role="status"><span class="spinner" aria-hidden="true"></span><span>Cargando video…</span></div>
+
+    <footer class="bottombar chrome">
+      <div class="now-playing"><span class="eyebrow" id="playingLabel">CONECTA. ELIGE. DISFRUTA.</span><p id="videoName">La pantalla es solo para tu video.</p><span class="video-details" id="videoDetails">Calidad original · Red local</span></div>
+      <div class="receiver-actions"><span class="subtitle-status" id="subtitleStatus" hidden role="status" aria-label="Subtítulos automáticos activados"><strong aria-hidden="true">CC</strong><span id="subtitleStatusText">Subtítulos</span></span><button id="catalogButton" class="button button-shortcut" type="button" hidden>Catálogo</button><button id="shortcutButton" class="button button-shortcut" type="button"><span aria-hidden="true">☆</span><span>Guardar acceso</span></button><button id="fullscreenButton" class="button button-fullscreen" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pantalla completa</span></button></div>
+    </footer>
+  </main>
+  <script src="/tv.js"></script>
+</body>
+</html>
