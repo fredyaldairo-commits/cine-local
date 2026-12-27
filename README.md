@@ -4,6 +4,10 @@ Tu cine en casa: un catálogo para ver tus propias películas en la laptop o env
 
 ![Cine Local](web/marca/logo.png)
 
+## [▶ Abrir en el navegador](https://fredyaldairo-commits.github.io/cine-local/)
+
+Sin instalar nada: abre el enlace y agrega tus películas. Los videos no se suben a Internet. Para enviarlas a la tele, crear subtítulos con IA o usar sonido Dolby/DTS, descarga la app.
+
 ## [⬇ Descargar Cine Local](https://github.com/fredyaldairo-commits/cine-local/releases/latest/download/Cine-Local.zip)
 
 1. Descomprime el ZIP.

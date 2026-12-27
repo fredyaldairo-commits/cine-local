@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es" data-theme="logo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Cine Local</title>
+  <link rel="icon" type="image/png" href="./marca/favicon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./catalogo/catalogo.css">
+  <script type="module" src="./catalogo/catalogo.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al catálogo</a>
+  <header class="topbar">
+    <a class="brand" href="#main"><img class="logo logo-tinta" src="./marca/logo.png" alt="Cine Local"><img class="logo logo-claro" src="./marca/logo-claro.png" alt="Cine Local"></a>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="visually-hidden">Buscar en el catálogo</span><input id="searchInput" type="search" placeholder="Buscar película" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+    <div class="themes" role="group" aria-label="Color de la interfaz"><button type="button" class="swatch" data-theme-choice="logo" aria-label="Color del logo" title="Logo" aria-pressed="false"></button><button type="button" class="swatch" data-theme-choice="neon" aria-label="Color Neón" title="Neón" aria-pressed="false"></button><button type="button" class="swatch" data-theme-choice="oceano" aria-label="Color Océano" title="Océano" aria-pressed="false"></button><button type="button" class="swatch" data-theme-choice="dorado" aria-label="Color Dorado" title="Dorado" aria-pressed="false"></button><button type="button" class="swatch" data-theme-choice="rosa" aria-label="Color Rosa" title="Rosa" aria-pressed="false"></button></div>
+    <button id="tvButton" class="tv-button" type="button" aria-haspopup="dialog"><span class="status-dot"></span><span id="tvStatus">Sin conectar</span></button>
+    <button id="addButton" class="button primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Agregar</span></button>
+    <input id="uploadInput" type="file" accept=".mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.ts,.m2ts,.mts,.wmv,.ogv,.3gp,.srt,.vtt" multiple hidden>
+    <input id="posterInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  </header>
+
+  <main id="main">
+    <div id="serverStatus" class="offline-note" role="alert" hidden><span id="serverStatusText"></span></div>
+    <div id="inlineError" class="inline-error" role="alert" hidden></div>
+    <section id="catalogSection" aria-labelledby="catalogTitle">
+      <div class="catalog-bar"><h2 id="catalogTitle">Catálogo <span id="libraryCount"></span></h2><div id="genreChips" class="chips" role="group" aria-label="Filtrar"></div><div class="views" role="group" aria-label="Vista"><button type="button" class="chip" data-view="discs" aria-pressed="true">Discos</button><button type="button" class="chip" data-view="grid" aria-pressed="false">Cuadrícula</button></div><button id="surpriseButton" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.4"/></svg>Sorpréndeme</button><label class="sort"><span class="visually-hidden">Ordenar</span><select id="sortSelect"><option value="new">Más recientes</option><option value="title">Título</option><option value="year">Año</option><option value="short">Más cortas</option></select></label></div>
+      <div id="hero" class="discs">
+        <div id="discRoot"></div>
+        <div class="hero-actions"><button id="heroHere" class="button primary big" type="button"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span id="heroHereText">Ver aquí</span></button><button id="heroPlay" class="button secondary big" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span id="heroPlayText">Ver en la tele</span></button><button id="heroDetails" class="button secondary big" type="button">Detalles</button></div>
+      </div>
+      <div id="libraryList" class="grid" hidden></div>
+    </section>
+
+    <section id="continueSection" aria-labelledby="continueTitle" hidden><h2 id="continueTitle">Seguir viendo</h2><div id="continueList" class="shelf"></div></section>
+
+    <details class="manual-add"><summary>Agregar por ruta, sin copiar el archivo</summary><form id="pathForm"><label for="filePath">Ruta completa del video en esta laptop</label><div class="path-fields"><input id="filePath" name="path" type="text" placeholder="C:\Videos\Mi película.mp4" autocomplete="off" spellcheck="false" required><button class="button secondary" id="pathButton" type="submit">Agregar</button></div></form></details>
+  </main>
+
+  <section class="player-dock" aria-label="Controles de reproducción"><div class="now-playing"><div class="now-icon" id="nowIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></div><div class="now-copy"><span id="nowLabel">AHORA EN TU TV</span><strong id="nowTitle">Elige un video para comenzar</strong><span id="nowMeta">Tu próxima sesión de cine está aquí.</span></div></div><div class="transport"><div class="transport-buttons"><button id="backButton" class="icon-button" aria-label="Retroceder 10 segundos" title="Retroceder 10 segundos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1-1 7M4 4v5h5"/><text x="8" y="16">10</text></svg></button><button id="playButton" class="play-button" aria-label="Reproducir" title="Reproducir" disabled><svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button><button id="forwardButton" class="icon-button" aria-label="Adelantar 10 segundos" title="Adelantar 10 segundos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 1 0 1 7m-1-12v5h-5"/><text x="8" y="16">10</text></svg></button><button id="stopButton" class="icon-button stop-button" aria-label="Detener reproducción" title="Detener" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/></svg></button></div><div class="timeline"><time id="elapsed">0:00</time><input id="seek" aria-label="Posición del video" type="range" min="0" max="100" step="1" value="0" disabled><time id="duration">0:00</time></div></div><div class="dock-right"><span id="qualityBadge" class="quality-badge">ORIGINAL</span><div class="volume-control"><button id="muteButton" class="icon-button" aria-label="Silenciar" title="Silenciar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><input id="volume" aria-label="Volumen" type="range" min="0" max="1" step="0.01" value="1" disabled></div></div></section>
+
+  <dialog id="movieDialog" class="movie-dialog" aria-labelledby="movieTitle">
+    <div class="movie-top"><img id="movieImage" alt=""><button id="movieClose" class="icon-button movie-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img id="moviePoster" class="movie-poster" alt="" hidden><h2 id="movieTitle"></h2></div>
+    <div class="movie-body">
+      <p id="movieMeta" class="hero-meta"></p>
+      <p id="movieDamaged" class="inline-error" hidden>Este archivo está incompleto o dañado y no se puede reproducir. Suele pasar al subirlo antes de que termine de descargarse. Quítalo y súbelo otra vez cuando la descarga termine.</p>
+      <p id="movieSynopsis"></p>
+      <div class="movie-actions"><button id="movieHere" class="button primary" type="button"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span id="movieHereText">Ver aquí</span></button><button id="movieResume" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span id="movieResumeText"></span></button><button id="moviePlay" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span id="moviePlayText">Ver en la tele</span></button><button id="movieFavorite" class="button secondary" type="button" aria-pressed="false"></button><button id="movieSubtitles" class="button secondary" type="button"><span class="cc-mark" aria-hidden="true">CC</span><span id="movieSubtitlesText">Subtítulos</span></button></div>
+      <p id="movieSubtitleStatus" class="fine" role="status"></p>
+      <details id="movieEdit" class="movie-edit"><summary>Editar ficha</summary><form id="metaForm">
+        <label class="wide">Título<input id="metaTitle" maxlength="160" required></label>
+        <label>Año<input id="metaYear" type="number" min="1880" max="2100" inputmode="numeric"></label>
+        <label>Género<select id="metaGenre"><option value="">Sin género</option><option>Acción</option><option>Animación</option><option>Aventura</option><option>Ciencia ficción</option><option>Comedia</option><option>Documental</option><option>Drama</option><option>Familiar</option><option>Fantasía</option><option>Romance</option><option>Serie</option><option>Suspenso</option><option>Terror</option></select></label>
+        <label class="wide">Sinopsis<textarea id="metaSynopsis" maxlength="1000" rows="4"></textarea></label>
+        <div class="wide movie-actions"><button class="button primary" type="submit">Guardar ficha</button><button id="posterButton" class="button secondary" type="button">Cambiar portada</button><button id="movieRemove" class="button danger" type="button">Quitar del catálogo</button></div>
+      </form><p id="movieFile" class="fine"></p></details>
+    </div>
+  </dialog>
+
+  <dialog id="localPlayer" class="local-player" aria-labelledby="localTitle">
+    <video id="localVideo" controls playsinline preload="auto"></video>
+    <div id="localPresentation" class="local-presentation" hidden><div class="marca-animada" aria-hidden="true"><img class="pieza pieza-disco" src="./marca/logo-disco.png" alt=""><img class="pieza pieza-letras" src="./marca/logo-letras.png" alt=""><img class="pieza pieza-barra" src="./marca/logo-barra.png" alt=""><img class="pieza pieza-gato" src="./marca/logo-gato.png" alt=""></div><p id="localGreeting" class="saludo"></p><button id="localSkip" class="button secondary" type="button">Saltar</button></div>
+    <div id="localProblem" class="local-problem" role="alert" hidden><p id="localProblemText"></p></div>
+    <div class="local-bar"><button id="localClose" class="button secondary" type="button">Volver al catálogo</button><strong id="localTitle"></strong><button id="localRestart" class="button secondary" type="button" hidden>Desde el inicio</button></div>
+  </dialog>
+
+  <dialog id="tvDialog" class="tv-dialog" aria-labelledby="connectTitle">
+    <button id="tvClose" class="icon-button movie-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2 id="connectTitle">Conecta tu televisor</h2><p id="tvDescription"></p>
+    <div class="address-box"><span id="tvAddress">Buscando dirección local…</span><button id="copyButton" class="button secondary" type="button" disabled>Copiar</button></div>
+    <p class="fine">La laptop y el LG deben estar en la misma red. En la tele, pulsa <strong>Activar televisor</strong>. Desde ahí también puedes elegir películas con el control.</p>
+    <div class="movie-actions"><a id="openTvButton" class="button secondary" href="#main" target="_blank" rel="noopener" aria-disabled="true">Probar en esta laptop</a><button id="lgShortcutButton" class="button secondary" type="button" aria-expanded="false" aria-controls="lgShortcutHelp">Guardar acceso en el LG</button></div>
+    <div id="lgShortcutHelp" class="lg-shortcut-help" hidden><h3>Hazlo con el control del LG</h3><ol><li>Abre en el televisor la dirección que aparece arriba.</li><li>En el navegador del LG, busca <strong>☆</strong> o el menú <strong>⋮</strong> y elige <strong>Añadir a Inicio</strong> o <strong>Añadir acceso directo a Inicio</strong>, si aparece.</li><li>Si esa opción no está disponible, guarda la página en <strong>Marcadores / Favoritos</strong>. En <strong>Ajustes → Al iniciar</strong>, puedes elegir <strong>Página de marcadores</strong>, si tu modelo la ofrece.</li></ol><p>El acceso se guarda desde el televisor; las opciones varían según el modelo. Mantén Cine Local abierto en la laptop. Si cambia su dirección de red, actualiza el acceso guardado.</p><a href="https://kr.eguide.lgappstv.com/manual/w18/atsc/Contents/useful/webbrowser_k_u_b/enga/w40__useful__webbrowser_k_u_b__enga.html" target="_blank" rel="noopener">Ver instrucciones oficiales de LG ↗</a></div>
+    <form id="greetingForm" class="greeting-form"><label for="greetingInput">Nombres para el saludo de la presentación (opcional)</label><div class="path-fields"><input id="greetingInput" maxlength="80" placeholder="Ana, Luis y Marta" autocomplete="off"><button class="button secondary" type="submit">Guardar</button></div></form>
+    <details id="networkDetails" class="network-details"><summary>Otras direcciones de esta red</summary><div id="networkAddresses"></div></details>
+    <details class="lg-help"><summary>Un ajuste de LG para reproducir en HD</summary><p>En el navegador de tu televisor, abre <strong>Ajustes</strong> y activa <strong>«Streaming adaptativo con JavaScript»</strong> (o <strong>«Adaptive Streaming using JavaScript»</strong>), si aparece. En los modelos que incluyen esta opción, desactivarla puede limitar el video a 720p. <a href="https://kr.eguide.lgappstv.com/manual/w24_mr2/global/Contents/useful/webbrowser_k_u_b_e_a_t/enga/w24__useful__webbrowser_k_u_b_e_a_t__enga.html" target="_blank" rel="noopener">Ver guía oficial de LG ↗</a></p></details>
+  </dialog>
+
+  <dialog id="subtitleDialog" class="subtitle-dialog" aria-labelledby="subtitleTitle" aria-describedby="subtitleIntro">
+    <div class="subtitle-modal-header"><span class="small-label"><span class="cc-mark" aria-hidden="true">CC</span> VOCES EN TEXTO</span><button id="subtitleCloseButton" class="icon-button" type="button" aria-label="Cerrar subtítulos" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <h2 id="subtitleTitle">Subtítulos automáticos</h2>
+    <p id="subtitleIntro" class="subtitle-intro">Reconoce las voces del video y crea subtítulos sincronizados en español, directamente en esta laptop.</p>
+    <div class="subtitle-file"><span class="cc-mark" aria-hidden="true">CC</span><div><span>VIDEO SELECCIONADO</span><strong id="subtitleVideoName"></strong></div><span class="subtitle-output-language">ESPAÑOL</span></div>
+    <form id="subtitleForm">
+      <fieldset id="subtitleSettings" class="subtitle-settings">
+        <legend class="visually-hidden">Opciones para generar subtítulos</legend>
+        <div class="subtitle-field"><label for="subtitleLanguage">Idioma del audio</label><select id="subtitleLanguage" name="language"><option value="auto">Detectar automáticamente</option><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option><option value="fr">Francés</option><option value="de">Alemán</option><option value="it">Italiano</option><option value="ja">Japonés</option><option value="ko">Coreano</option><option value="zh">Chino</option></select><p>Si conoces el idioma, elegirlo ayuda al reconocimiento.</p></div>
+        <div class="subtitle-field"><label for="subtitleQuality">Precisión</label><select id="subtitleQuality" name="quality"><option value="high">Alta precisión · recomendada</option><option value="balanced">Más rápida · menor precisión</option></select><p id="subtitleQualityHint">Prioriza el reconocimiento de las voces y los acentos.</p></div>
+      </fieldset>
+      <p class="subtitle-language-note"><strong>Siempre en español.</strong> Si el audio está en otro idioma, también se traduce. Las voces claras ofrecen mejores resultados.</p>
+      <div id="subtitleStatusPanel" class="subtitle-status-panel" hidden>
+        <div class="subtitle-status-heading"><span id="subtitleStatusIcon" class="subtitle-status-icon" aria-hidden="true">CC</span><div><strong id="subtitleStatusTitle" role="status" aria-live="polite"></strong><p id="subtitleStatusMessage"></p></div><span id="subtitlePercent" class="subtitle-percent"></span></div>
+        <div id="subtitleProgress" class="subtitle-progress" role="progressbar" aria-label="Progreso de generación de subtítulos" aria-valuemin="0" aria-valuemax="100" hidden><span id="subtitleProgressFill"></span></div>
+        <p id="subtitleBackgroundNote" class="subtitle-background-note" hidden>Puedes cerrar esta ventana y seguir usando el reproductor. Los subtítulos aparecerán cuando estén listos.</p>
+        <p id="subtitleReadyMeta" class="subtitle-ready-meta" hidden></p>
+      </div>
+      <div id="subtitleError" class="subtitle-modal-error" role="alert" hidden></div>
+      <div id="subtitleReadyControls" class="subtitle-ready-controls" hidden><label class="subtitle-toggle"><span><strong>Mostrar en el televisor</strong><small>Aparecen sobre el video, sin cambiar su calidad.</small></span><input id="subtitleEnabled" type="checkbox" role="switch"><span class="subtitle-switch" aria-hidden="true"></span></label><a id="subtitleDownload" class="button secondary subtitle-download" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Descargar .SRT</a><button id="subtitleExport" type="button" class="button secondary">Guardar película con subtítulos</button><p class="fine" id="subtitleExportNote">Crea en Descargas una copia con los subtítulos dentro. No se comprime.</p></div>
+      <div class="subtitle-modal-actions"><button id="subtitleGenerateButton" type="submit" class="button primary"><span class="cc-mark" aria-hidden="true">CC</span><span id="subtitleGenerateText">Generar subtítulos</span></button><button id="subtitleImportButton" type="button" class="button secondary">Cargar archivo .SRT</button><input id="subtitleImportInput" type="file" accept=".srt,.vtt" hidden><button id="subtitleSetupButton" type="button" class="button primary" hidden>Preparar motor</button><button id="subtitleCancelButton" type="button" class="button secondary" hidden>Cancelar generación</button><button id="subtitleDoneButton" type="button" class="button subtle">Cerrar</button></div>
+    </form>
+    <div class="subtitle-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><p>El audio se procesa en tu laptop. La primera preparación descarga varios GB de modelos por internet; después funciona localmente. Una película larga puede tardar.</p></div>
+  </dialog>
+  <div id="dropZone" class="drop-zone" aria-hidden="true" hidden><strong>Suelta tus películas aquí</strong></div>
+  <div id="uploadPanel" class="upload-panel" hidden><span id="uploadProgress" role="status"></span><div class="bar"><span id="uploadBar"></span></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+  <script src="./local.js"></script>
+</body>
+</html>
